@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="theme-color" content="#f5f5f3"/>
+<title>MG S5 EV — 3D Preview</title>
+<link rel="stylesheet" href="style.css"/>
+<script defer src="app.js"></script>
+</head>
+<body>
+<main class="app">
+  <div id="viewport" aria-label="Interactive 3D car preview" role="region"></div>
+  <header class="header">
+    <div class="brand"><div class="wordmark">MG</div><div><h1>MG S5 EV</h1><p>Interactive preview</p></div></div>
+    <div class="header-actions">
+      <button class="icon-button" id="resetCamera" title="Reset kamera" aria-label="Reset kamera"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5"/></svg></button>
+      <button class="icon-button" id="fullscreen" title="Layar penuh" aria-label="Layar penuh"><svg viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg></button>
+    </div>
+  </header>
+  <aside class="panel" aria-label="Kontrol mobil">
+    <div class="segmented mode"><button id="park" class="selected" aria-pressed="true">Parkir</button><button id="drive" disabled aria-pressed="false">Uji jalan</button></div>
+    <section id="driveControls" hidden>
+      <div class="section">
+        <div class="segmented roads"><button id="smooth" class="selected" aria-pressed="true">Aspal mulus</button><button id="rough" aria-pressed="false">Semi-offroad</button></div>
+        <div class="speed"><strong id="actual">0</strong> km/jam <span id="distance">0 m</span></div>
+        <label for="goal">Target kecepatan <b id="targetValue">30 km/jam</b></label>
+        <input id="goal" type="range" min="0" max="120" value="30" step="5"/>
+        <div class="two-actions"><button class="primary" id="pause">Jeda</button><button class="secondary" id="brake">Rem</button></div>
+        <div class="two-actions"><button class="secondary" id="slow" aria-pressed="false">Gerak lambat ¼×</button><button class="secondary" id="restart">Ulangi</button></div>
+      </div>
+      <div class="section">
+        <div class="section-label">Gerak suspensi <small>mm</small></div>
+        <div id="meters"></div>
+        <div class="scale"><span>− Memanjang</span><span>Menekan +</span></div>
+        <div class="angles"><span id="pitch"></span><span id="roll"></span></div>
+        <details><summary>Parameter simulasi</summary><p>MG S5 EV Magnify · MacPherson depan, 5-link belakang, bobot 47:53, jarak sumbu 2.730 mm, ban 225/55 R18.</p><p>Estimasi model vertikal 7 derajat kebebasan dengan massa 1.650 kg, pegas efektif 25,5 / 30,9 kN/m, redaman dasar 2,18 / 2,51 kN·s/m. Tanpa deformasi bodi.</p></details>
+      </div>
+    </section>
+    <div id="parkControls"><div class="section top-section">
+      <div class="section-label">Lingkungan</div>
+      <div class="scene-list" id="scenes">
+        <button class="scene-button selected" data-scene="studio" aria-pressed="true"><span class="swatch studio"></span><span>Studio</span></button>
+        <button class="scene-button" data-scene="garage" aria-pressed="false"><span class="swatch garage"></span><span>Parkiran gedung</span></button>
+        <button class="scene-button" data-scene="carport" aria-pressed="false"><span class="swatch carport"></span><span>Carport rumah</span></button>
+        <button class="scene-button" data-scene="beach" aria-pressed="false"><span class="swatch beach"></span><span>Pinggir pantai</span></button>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-head"><div class="section-label">Pintu & kap</div><span class="status-count" id="doorCount">0 / 6 terbuka</span></div>
+      <div class="door-grid">
+        <button class="door-button" data-door="Hinge_Front_L" aria-pressed="false"><span>Depan kiri</span><span class="door-state"></span></button>
+        <button class="door-button" data-door="Hinge_Front_R" aria-pressed="false"><span>Depan kanan</span><span class="door-state"></span></button>
+        <button class="door-button" data-door="Hinge_Rear_L" aria-pressed="false"><span>Belakang kiri</span><span class="door-state"></span></button>
+        <button class="door-button" data-door="Hinge_Rear_R" aria-pressed="false"><span>Belakang kanan</span><span class="door-state"></span></button>
+        <button class="door-button" data-door="Hinge_Bonnet" aria-pressed="false"><span>Kap mesin</span><span class="door-state"></span></button>
+        <button class="door-button" data-door="Hinge_Tailgate" aria-pressed="false"><span>Bagasi</span><span class="door-state"></span></button>
+      </div>
+      <div class="two-actions"><button class="primary" id="openAll">Buka semua</button><button class="secondary" id="closeAll">Tutup semua</button></div>
+    </div>
+    </div><div class="section view-section">
+      <div class="section-label">Kamera</div>
+      <div class="segmented" id="cameras">
+        <button data-view="front" class="selected">3/4</button><button data-view="side">Samping</button><button data-view="rear">Belakang</button><button data-view="interior">Kabin</button>
+      </div>
+    </div>
+  </aside>
+  <div class="hint"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><span>Drag untuk orbit · Zoom · Klik pintu, kap, atau bagasi untuk buka/tutup</span></div>
+  <div id="loading" class="loading" role="status">
+    <div class="spinner"></div><strong id="loadTitle">Memuat model 3D</strong><span id="loadStatus">Menyiapkan MG S5 EV…</span>
+    <label id="fileFallback" class="file-fallback" hidden>Pilih mgs5.glb<input type="file" accept=".glb" id="localModel"></label>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</main>
+</body>
+</html>

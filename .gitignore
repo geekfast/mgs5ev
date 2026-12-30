@@ -1,0 +1,14 @@
+# Private working material: third-party reference photos, reviews, old versions
+_local/
+
+# 55 MB Base64 copy of preview/mgs5.glb; recreate with: python3 preview/make_offline.py
+preview/model-data.js
+
+# Build and tool output
+/work/
+/render/
+node_modules/
+__pycache__/
+*.blend[0-9]*
+.DS_Store
+.claude/

@@ -1,0 +1,32 @@
+{
+  "path": "mgs5.glb",
+  "source": "MG_S5_EV.blend",
+  "source_meshes": 972,
+  "triangles": 1921020,
+  "groups": {
+    "Static": 78,
+    "Hinge_Tailgate": 27,
+    "Wheel_Front_L": 7,
+    "Wheel_Front_R": 7,
+    "Wheel_Rear_L": 7,
+    "Wheel_Rear_R": 7,
+    "Hinge_Bonnet": 8,
+    "Caliper_Front_L": 1,
+    "Caliper_Front_R": 1,
+    "Caliper_Rear_L": 1,
+    "Caliper_Rear_R": 1,
+    "Hinge_Front_L": 22,
+    "Hinge_Front_R": 22,
+    "Hinge_Rear_L": 18,
+    "Hinge_Rear_R": 18,
+    "HoodHingeLink_L": 1,
+    "HoodHingeLink_R": 1,
+    "Hinge_BonnetProp": 2,
+    "StrutRod_L": 1,
+    "StrutRod_R": 1,
+    "StrutTube_L": 1,
+    "StrutTube_R": 1
+  },
+  "bytes": 43438412,
+  "warnings": []
+}
